@@ -1,5 +1,7 @@
 def square_numbers(numbers):
-    result = map(lambda x:x**x, numbers)
+    x = lambda lista: [x**2 for x in lista]
+    result = x(numbers)
     return result
 
-print(square_numbers([1, 2, 3, 4])) 
+
+print(square_numbers([1, 2, 3, 4]))
