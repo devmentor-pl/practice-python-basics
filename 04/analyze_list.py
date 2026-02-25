@@ -1,3 +1,2 @@
-def analyze_list(numbers):
-    # Uzupełnij kod, aby zwrócić długość listy, najmniejszą i największą liczbę
-    return ____________, ____________, ____________
+def analyze_list(numbers: list):
+    return len(numbers), min(numbers), max(numbers)
