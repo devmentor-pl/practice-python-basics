@@ -1,11 +1,14 @@
 import requests
 
+
 def fetch_data(url):
     response = requests.get(url)
     if response.status_code == 200:
-        return response.text
+        data = response.json()
+        return data["current_condition"][0]["temp_C"], "°C"
+
     else:
         return "Błąd pobierania danych"
-    
-temperature_gdansk = fetch_data("https://wttr.in/Gdansk?format=3")
-print(temperature_gdansk)
+
+
+print(fetch_data("https://wttr.in/Gdansk?format=j1"))
