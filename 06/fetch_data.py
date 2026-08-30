@@ -1,5 +1,14 @@
 import requests
 
+
 def fetch_data(url):
-    # Uzupełnij kod, aby pobrać dane z URL i obsłużyć ewentualny błąd
-    return ____________
+    response = requests.get(url)
+    if response.status_code == 200:
+        data = response.json()
+        return data["current_condition"][0]["temp_C"], "°C"
+
+    else:
+        return "Błąd pobierania danych"
+
+
+print(fetch_data("https://wttr.in/Gdansk?format=j1"))
